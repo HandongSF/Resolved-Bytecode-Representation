@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.jonghyuk</groupId>
+  <artifactId>resolved-bytecode-representation</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+  <name>Resolved Bytecode Representation</name>
+
+  <properties>
+    <maven.compiler.release>24</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <asm.version>9.9.1</asm.version>
+  </properties>
+
+  <dependencies>
+    <!-- Desymbolize: IR -> .class 재조립 -->
+    <dependency><groupId>org.ow2.asm</groupId><artifactId>asm</artifactId>
+      <version>${asm.version}</version></dependency>
+    <dependency><groupId>org.ow2.asm</groupId><artifactId>asm-tree</artifactId>
+      <version>${asm.version}</version></dependency>
+    <dependency><groupId>org.ow2.asm</groupId><artifactId>asm-commons</artifactId>
+      <version>${asm.version}</version></dependency>
+    <dependency><groupId>org.ow2.asm</groupId><artifactId>asm-analysis</artifactId>
+      <version>${asm.version}</version></dependency>
+    <dependency><groupId>org.ow2.asm</groupId><artifactId>asm-util</artifactId>
+      <version>${asm.version}</version></dependency>
+    <!-- VerifyLenient 는 JDK 24+ 의 java.lang.classfile 만 쓴다 (JDK 22·23 에서는 preview) (추가 의존 없음) -->
+  </dependencies>
+
+  <build>
+    <sourceDirectory>${project.basedir}</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <includes>
+            <include>ir/*.java</include>
+            <include>verify/*.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
